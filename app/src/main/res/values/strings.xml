@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Habit Tracker</string>
+    <string name="single_habit_widget_description">Quick tracker and toggle for a specific habit</string>
+    <string name="daily_habit_list_widget_description">Interactive list and summary of all today\'s habits</string>
+</resources>
