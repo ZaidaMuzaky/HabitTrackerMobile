@@ -1,60 +1,60 @@
 # Habit Tracker Mobile
 
-Aplikasi pelacak kebiasaan harian (*Habit Tracker*) native Android berbasis **Kotlin** dan **Jetpack Compose** dengan estetika *Clean Smart Home* (mendukung **Light Mode** & **Slate Modern Dark Mode**), dilengkapi **Android Home Screen Widgets interaktif (Jetpack Glance)**, **Calendar Heatmap**, **Statistics Bezier Chart**, serta pengingat harian presisi menggunakan **AlarmManager** dan **WorkManager**.
+A native Android daily habit tracker built with **Kotlin** and **Jetpack Compose**, featuring a *Clean Smart Home* aesthetic (**Light Mode** & **Slate Modern Dark Mode**), **interactive Android Home Screen Widgets (Jetpack Glance)**, a **Calendar Heatmap**, a **Statistics Bezier Chart**, and exact daily reminders powered by **AlarmManager** and **WorkManager**.
 
 ---
 
-## Fitur Utama
+## Key Features
 
-### 1. 5 Layar Utama
-- **Home Dashboard (`HomeScreen`)**: Ringkasan metrik harian (`Today's %`, `Streak`, `Weekly pts`), daftar habit interaktif (checklist & quantity target dengan tombol `+1` dan toggle), tombol cepat pin widget ke Home Screen, serta pemilih tema (`ThemeSelectorDialog`).
-- **Habit Detail (`HabitDetailScreen`)**: Visualisasi progres dengan *Circular Arc Gauge* kustom, kontrol stepper `-` / `+`, status pengingat aktif, tombol pin ke Widget 2x2, serta kartu statistik *Current Streak* dan *30-Day Rate*.
-- **Calendar & Heatmap (`CalendarScreen`)**: Kalender bulanan dengan pewarnaan heatmap intensitas penyelesaian harian (`0%` hingga `100%`) dan rincian daftar habit pada tanggal terpilih.
-- **Statistics (`StatisticsScreen`)**: Total penyelesaian sepanjang waktu, grafik tren 7 hari (*Smooth Cubic Bezier Line Chart* native Canvas), serta kartu persentase *Completion Rate* (30 hari) dan *Consistency*.
-- **Habit Form (`HabitFormScreen`)**: Buat dan edit habit bertipe **Checklist (Yes/No)** maupun **Quantity Target** (misal 8 gelas air, 20 halaman buku), pemilihan ikon & warna aksen, serta pengaturan jam & menit *Daily Reminder*.
+### 1. Five Core Screens
+- **Home Dashboard (`HomeScreen`)**: Daily summary metrics (`Today's %`, `Streak`, `Weekly pts`), interactive habit list (both checklist and quantity-target habits with `+1` and toggle controls), quick widget pin buttons, and a theme selector (`ThemeSelectorDialog`).
+- **Habit Detail (`HabitDetailScreen`)**: Progress visualization using a custom *Circular Arc Gauge*, `-` / `+` stepper controls, active reminder status badge, quick pin to the 2x2 Widget, plus *Current Streak* and *30-Day Rate* metric cards.
+- **Calendar & Heatmap (`CalendarScreen`)**: Monthly calendar with completion-intensity heatmap coloring (`0%` to `100%`) and a per-date habit breakdown below.
+- **Statistics (`StatisticsScreen`)**: All-time total completions, a 7-day trend chart (*Smooth Cubic Bezier Line Chart* drawn with native Compose Canvas), plus *Completion Rate* (30-day window) and *Consistency* circular percentage cards.
+- **Habit Form (`HabitFormScreen`)**: Create and edit **Checklist (Yes/No)** or **Quantity Target** habits (e.g., 8 glasses of water, 20 pages), choose custom icons & accent colors, and configure hour/minute *Daily Reminders*.
 
 ### 2. Clean Light Mode & Slate Modern Dark Mode
-- Mendukung 3 mode tema: **Ikuti Sistem (`SYSTEM`)**, **Mode Terang (`LIGHT`)**, dan **Mode Gelap (`DARK`)** yang tersimpan persisten di Jetpack DataStore (`ThemePreferences`).
-- Menggunakan palet *Slate Modern Dark* (`#0F172A`, `#1E293B`, `#334155`) agar nyaman di mata dengan aksen `WarmOrange` (`#FF8A3D`) dan `TealMint` (`#2DD4BF`).
-- Status bar & navigation bar transparan (*edge-to-edge*) dengan warna ikon yang beradaptasi otomatis.
+- Supports 3 theme modes: **System Default (`SYSTEM`)**, **Light Mode (`LIGHT`)**, and **Dark Mode (`DARK`)**, persisted via Jetpack DataStore (`ThemePreferences`).
+- Uses a layered *Slate Modern Dark* palette (`#0F172A`, `#1E293B`, `#334155`) instead of harsh pure black, paired with `WarmOrange` (`#FF8A3D`) and `TealMint` (`#2DD4BF`) accents.
+- Edge-to-edge transparent status and navigation bars with automatically adapting icon contrast.
 
-### 3. Android Home Screen Widgets Interaktif (Jetpack Glance)
-- **Single Habit Widget (`2x2`)**: Memantau satu habit pilihan, menampilkan streak & progress bar, tombol *cycle* (`↻`) untuk berpindah antar habit, serta tombol aksi `+1` / centang langsung dari Home Screen.
-- **Daily Habit List Widget (`4x2`)**: Menampilkan daftar habit hari ini beserta badge persentase penyelesaian dan aksi cepat `+1` (mendukung multi-click beruntun secara reaktif) maupun centang selesai.
-- Kedua widget otomatis beradaptasi dengan mode terang/gelap sistem Android menggunakan `ColorProvider(day, night)`.
+### 3. Interactive Android Home Screen Widgets (Jetpack Glance)
+- **Single Habit Widget (`2x2`)**: Tracks a selected habit with streak & progress bar, a cycle button (`↻`) to switch between habits, and direct `+1` / check actions from the Home Screen.
+- **Daily Habit List Widget (`4x2`)**: Displays today's habits with a completion percentage badge, reactive multi-click `+1` increment support, and instant check-off toggles.
+- Both widgets automatically adapt to Android's system light/dark theme using `ColorProvider(day, night)`.
 
-### 4. Pengingat & Penyimpanan Offline-First
-- **Offline-First**: Seluruh data habit dan log progres harian tersimpan lokal di **Room Database** (`HabitEntity`, `HabitLogEntity`).
-- **Exact Daily Reminders**: Penjadwalan notifikasi menggunakan `AlarmManager` (`HabitAlarmScheduler`, `HabitReminderReceiver`), pemulihan jadwal otomatis setelah perangkat restart (`BootCompletedReceiver`), serta pemeliharaan harian oleh `WorkManager` (`DailyHabitMaintenanceWorker`).
+### 4. Offline-First Persistence & Exact Reminders
+- **Offline-First Storage**: All habits and daily progress logs are stored locally in **Room Database** (`HabitEntity`, `HabitLogEntity`).
+- **Exact Daily Reminders**: Scheduled via `AlarmManager` (`HabitAlarmScheduler`, `HabitReminderReceiver`), automatically restored after device reboot (`BootCompletedReceiver`), and maintained daily by `WorkManager` (`DailyHabitMaintenanceWorker`).
 
 ---
 
 ## Tech Stack
 
-| Kategori | Teknologi / Library | Versi |
+| Category | Technology / Library | Version |
 | :--- | :--- | :--- |
-| **Bahasa & Build** | Kotlin, AGP, Gradle, JDK | Kotlin `2.2.21`, AGP `8.13.2`, Gradle `9.0.0`, Java `17` |
+| **Language & Build** | Kotlin, AGP, Gradle, JDK | Kotlin `2.2.21`, AGP `8.13.2`, Gradle `9.0.0`, Java `17` |
 | **UI Framework** | Jetpack Compose (BOM, Material 3, Icons Extended) | Compose BOM `2026.02.01` |
-| **Navigasi** | Navigation Compose | `2.9.6` |
-| **Widget** | Jetpack Glance (`glance-appwidget`, `glance-material3`) | `1.2.0` |
-| **Database Lokal** | Room Runtime & KTX + KSP | Room `2.8.5`, KSP `2.2.21-2.0.5` |
-| **Preferensi** | Jetpack DataStore Preferences | `1.1.7` |
-| **Background & Alarm** | WorkManager + Android `AlarmManager` | WorkManager `2.11.2` |
+| **Navigation** | Navigation Compose | `2.9.6` |
+| **Widgets** | Jetpack Glance (`glance-appwidget`, `glance-material3`) | `1.2.0` |
+| **Local Database** | Room Runtime & KTX + KSP | Room `2.8.5`, KSP `2.2.21-2.0.5` |
+| **Preferences** | Jetpack DataStore Preferences | `1.1.7` |
+| **Background & Alarms** | WorkManager + Android `AlarmManager` | WorkManager `2.11.2` |
 | **Async** | Kotlinx Coroutines | `1.10.2` |
 | **Testing** | JUnit 4 & Coroutines Test | JUnit `4.13.2` |
-| **Target SDK** | Android SDK | `minSdk = 26`, `targetSdk = 36`, `compileSdk = 37` |
+| **Android SDK** | SDK Levels | `minSdk = 26`, `targetSdk = 36`, `compileSdk = 36` |
 
 ---
 
-## Arsitektur & Struktur Proyek
+## Architecture & Project Structure
 
-Proyek ini menggunakan pendekatan **Clean Architecture (Data / Domain / UI)** dengan *Manual Dependency Injection* melalui `AppContainer`:
+The project follows **Clean Architecture (Data / Domain / UI)** with manual dependency injection via `AppContainer`:
 
 ```text
 app/src/main/java/com/porto/habittracker/
 ├── data/
 │   ├── local/
-│   │   ├── database/          # HabitDatabase, Converters, DAO, & Entity
+│   │   ├── database/          # HabitDatabase, Converters, DAOs, & Entities
 │   │   └── preferences/       # ThemePreferences & WidgetPreferencesDataStore
 │   └── repository/            # HabitRepositoryImpl
 ├── di/                        # AppContainer (Singleton dependencies)
@@ -64,47 +64,47 @@ app/src/main/java/com/porto/habittracker/
 │   └── usecase/               # CalculateStreak, GetDailyHabits, GetMonthlyHeatmap, GetHabitStatistics, UpdateHabitProgress
 ├── reminder/                  # HabitAlarmScheduler, HabitReminderReceiver, BootCompletedReceiver, NotificationHelper, DailyHabitMaintenanceWorker
 ├── ui/
-│   ├── components/            # RoundedSoftCard, CircularArcGauge, SmoothBezierLineChart, ThemeSelectorDialog, dll.
+│   ├── components/            # RoundedSoftCard, CircularArcGauge, SmoothBezierLineChart, ThemeSelectorDialog, etc.
 │   ├── navigation/            # HabitNavHost & ScreenRoute
 │   ├── screens/               # home/, detail/, calendar/, stats/, form/
-│   └── theme/                 # Color, Shape, Type, Theme (Light & Dark ColorScheme)
+│   └── theme/                 # Color, Shape, Type, Theme (Light & Dark ColorSchemes)
 └── widget/                    # SingleHabitWidget, DailyHabitListWidget, WidgetToggleActionCallback, WidgetUpdater
 ```
 
 ---
 
-## Cara Build & Menjalankan Secara Lokal
+## Building & Running Locally
 
-### Prasyarat
+### Prerequisites
 - **JDK 17**
-- **Android SDK** (`platforms;android-37`, `build-tools;36.0.0`)
-- Android Studio atau Android Emulator / perangkat fisik (Android 8.0 / API 26+)
+- **Android SDK** (`platforms;android-36`, `build-tools;36.0.0`)
+- Android Studio or an Android Emulator / physical device (Android 8.0 / API 26+)
 
-### Perintah Gradle
+### Gradle Commands
 ```bash
-# 1. Jalankan unit test
+# 1. Run unit tests
 ./gradlew testDebugUnitTest
 
-# 2. Build APK Debug
+# 2. Build Debug APK
 ./gradlew assembleDebug
 
-# 3. Instal ke perangkat/emulator yang terhubung via ADB
+# 3. Install on a connected device/emulator via ADB
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ---
 
-## Unduh APK & GitHub Release Otomatis
+## APK Downloads & Automated GitHub Releases
 
-Repositori ini dilengkapi workflow CI/CD di [`.github/workflows/release.yml`](.github/workflows/release.yml):
-- Setiap push tag versi dengan pola `v*` (contoh: `v1.0.0`) akan otomatis menjalankan `./gradlew testDebugUnitTest` dan `./gradlew assembleDebug`, lalu menerbitkan **GitHub Release** beserta file `.apk` yang siap diunduh di tab **Releases**.
-- Workflow juga dapat dijalankan secara manual melalui tab **Actions → Build & Release APK → Run workflow**.
+This repository includes a CI/CD workflow at [`.github/workflows/release.yml`](.github/workflows/release.yml):
+- Pushing any version tag matching `v*` (e.g., `v1.0.0`) automatically runs `./gradlew testDebugUnitTest` and `./gradlew assembleDebug`, then publishes a **GitHub Release** with the ready-to-install `.apk` attached.
+- The workflow can also be triggered manually from **Actions → Build & Release APK → Run workflow**.
 
 ---
 
-## Dokumentasi Internal Proyek
+## Project Documentation
 
-Dokumen spesifikasi dan rencana pengembangan lengkap tersedia di folder [`docs/`](docs/):
-- [`docs/PRODUCT_KNOWLEDGE.md`](docs/PRODUCT_KNOWLEDGE.md) — Spesifikasi produk, estetika desain, 5 layar utama, widget, & sistem pengingat.
-- [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md) — Arsitektur package, skema Room Database, dan fase pengembangan 1–7.
-- [`docs/DEVELOPMENT_PLAN_DARK_MODE.md`](docs/DEVELOPMENT_PLAN_DARK_MODE.md) — Spesifikasi dan checklist implementasi Fase 8 (Dark Mode).
+Detailed product specs and development plans are available in [`docs/`](docs/):
+- [`docs/PRODUCT_KNOWLEDGE.md`](docs/PRODUCT_KNOWLEDGE.md) — Product specifications, design aesthetic, 5 core screens, widgets, & reminder system.
+- [`docs/DEVELOPMENT_PLAN.md`](docs/DEVELOPMENT_PLAN.md) — Package architecture, Room Database schema, and development phases 1–7.
+- [`docs/DEVELOPMENT_PLAN_DARK_MODE.md`](docs/DEVELOPMENT_PLAN_DARK_MODE.md) — Phase 8 (Dark Mode) specification and implementation checklist.
